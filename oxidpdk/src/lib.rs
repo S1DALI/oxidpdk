@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT OR Apache-2.0 OR BSD-3-Clause
 pub fn add(left: usize, right: usize) -> usize {
     left + right
 }
