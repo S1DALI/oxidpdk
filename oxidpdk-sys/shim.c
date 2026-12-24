@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0 OR BSD-3-Clause
+// Non-inline wrappers for DPDK inline functions and macros, so Rust can call them.
 #include "wrapper.h"
 
 int oxi_rte_errno(void){
