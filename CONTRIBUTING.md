@@ -51,3 +51,9 @@ project's license.
 
 Unless you explicitly state otherwise, your contribution is licensed under
 `MIT OR Apache-2.0 OR BSD-3-Clause`, like the rest of the project.
+
+## Commit messages
+
+Use [Conventional Commits](https://www.conventionalcommits.org/): `type(scope): summary`,
+for example `feat(port): add RxQueue::recv` or `fix(error): keep errno positive`.
+Sign off every commit with `git commit -s`.
