@@ -1,0 +1,75 @@
+name: Set up DPDK
+description: >-
+  Installs the system packages oxidpdk needs, builds DPDK from source or
+  restores it from the cache, then points pkg-config and the dynamic loader at it.
+
+inputs:
+  version:
+    description: DPDK release (git tag without the leading "v")
+    default: "26.11"
+  meson-options:
+    description: Options for meson setup
+    default: >-
+      -Dplatform=generic -Dtests=false -Dexamples= -Denable_docs=false
+      -Ddisable_apps=* -Denable_drivers=bus/vdev,net/null,net/ring,net/pcap,net/tap,mempool/ring
+
+runs:
+  using: composite
+  steps:
+    # Needed even on a cache hit: libdpdk.pc requires libpcap, DPDK links
+    # libnuma, and bindgen needs libclang.
+    - name: Install system packages
+      shell: bash
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends libnuma-dev libpcap-dev libclang-dev pkg-config
+
+    - name: Compute the DPDK cache key
+      id: dpdk
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        MESON_OPTIONS: ${{ inputs.meson-options }}
+      run: |
+        os=$(. /etc/os-release && echo "$ID$VERSION_ID")
+        # DPDK enables optional features for the -dev packages it finds and
+        # lists them in libdpdk.pc, so a cached build only fits the same set.
+        dev_packages=$(dpkg --get-selections | awk '$2 == "install" && $1 ~ /-dev(:|$)/ {print $1}')
+        hash=$(printf '%s\n' "$MESON_OPTIONS" "$dev_packages" | sha256sum | cut -c1-16)
+        echo "key=dpdk-$VERSION-$os-$RUNNER_ARCH-$hash" >> "$GITHUB_OUTPUT"
+        # Fixed path: DPDK loads its drivers from the prefix it was built with.
+        echo "prefix=$HOME/dpdk-$VERSION" >> "$GITHUB_OUTPUT"
+
+    - name: Restore DPDK from the cache
+      id: cache
+      uses: actions/cache@v6
+      with:
+        path: ${{ steps.dpdk.outputs.prefix }}
+        key: ${{ steps.dpdk.outputs.key }}
+
+    - name: Build and install DPDK
+      if: steps.cache.outputs.cache-hit != 'true'
+      shell: bash
+      env:
+        VERSION: ${{ inputs.version }}
+        MESON_OPTIONS: ${{ inputs.meson-options }}
+        PREFIX: ${{ steps.dpdk.outputs.prefix }}
+      run: |
+        sudo apt-get install -y --no-install-recommends meson ninja-build python3-pyelftools
+        git -c advice.detachedHead=false clone --quiet --depth 1 --branch "v$VERSION" \
+          https://github.com/DPDK/dpdk "$RUNNER_TEMP/dpdk"
+        cd "$RUNNER_TEMP/dpdk"
+        read -ra options <<< "$MESON_OPTIONS"
+        meson setup build --prefix="$PREFIX" "${options[@]}"
+        meson compile -C build
+        meson install -C build --quiet
+
+    - name: Point pkg-config and the dynamic loader at DPDK
+      shell: bash
+      env:
+        PREFIX: ${{ steps.dpdk.outputs.prefix }}
+      run: |
+        pkgconfig_dir=$(dirname "$(find "$PREFIX" -name libdpdk.pc -print -quit)")
+        echo "PKG_CONFIG_PATH=$pkgconfig_dir${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
+        echo "LD_LIBRARY_PATH=$(dirname "$pkgconfig_dir")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+        echo "DPDK $(PKG_CONFIG_PATH=$pkgconfig_dir pkg-config --modversion libdpdk) in $PREFIX"
