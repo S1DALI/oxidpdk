@@ -15,7 +15,8 @@ pub struct RawDpdkError {
 
 impl fmt::Display for RawDpdkError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        if self.errno >= 1000 { // some error
+        if self.errno >= 1000 {
+            // some error
             write!(f, "{} failed: DPDK error {}", self.api, self.errno)
         } else {
             let full = std::io::Error::from_raw_os_error(self.errno).to_string();
