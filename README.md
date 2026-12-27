@@ -44,7 +44,7 @@ without adding cost on the packet fast path.
 - [x] Raw bindings to DPDK 26.11
 - [x] CI: formatting, lints, tests, docs and minimum Rust version
 - [x] Basic error type (`RawDpdkError`)
-- [ ] Safe EAL startup and shutdown (in progress)
+- [x] Safe EAL startup and shutdown
 - [ ] Packet memory pools
 - [ ] Ports, RX and TX queues
 - [ ] Multi-core support
