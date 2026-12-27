@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!-- SPDX-License-Identifier: MIT OR Apache-2.0 OR BSD-3-Clause -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>oxidpdk: safer DPDK in Rust</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="oxidpdk is an early-stage, open-source Rust library that wraps DPDK so that common mistakes are caught before a network program runs.">
+<meta property="og:title" content="oxidpdk: safer DPDK in Rust">
+<meta property="og:description" content="An early-stage, open-source Rust library that wraps DPDK so that common mistakes are caught before a network program runs.">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://oxidpdk.dev/">
+<meta property="og:url" content="https://oxidpdk.dev/">
+<meta property="og:image" content="https://oxidpdk.dev/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#124a43">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#what">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="mark" viewBox="0 0 64 64"><path fill="none" stroke="var(--mark-ring)" stroke-width="5" stroke-linejoin="round" d="M32 6L54 18.7V45.3L32 58L10 45.3V18.7Z"/><path fill="var(--mark-bar)" d="M16 22.5L36.8 19.3A3.2 3.2 0 0 1 36.8 25.7ZM19 32L44.8 28.8A3.2 3.2 0 0 1 44.8 35.2ZM16 41.5L39.8 38.3A3.2 3.2 0 0 1 39.8 44.7Z"/></symbol>
+<symbol id="word" viewBox="0 0 4020 1000"><path fill="currentColor" d="M300 802Q241 802 194 783Q148 764 116 729Q83 694 66 644Q48 594 48 532Q48 470 66 420Q83 370 116 335Q148 300 194 281Q241 262 300 262Q358 262 405 281Q452 300 484 335Q517 370 534 420Q552 470 552 532Q552 594 534 644Q517 694 484 729Q452 764 405 783Q358 802 300 802ZM300 704Q355 704 387 670Q419 637 419 572V492Q419 427 387 394Q355 360 300 360Q245 360 213 394Q181 427 181 492V572Q181 637 213 670Q245 704 300 704ZM604 790 797 528 615 274H762L824 365L872 437H879L927 365L989 274H1125L943 522L1136 790H988L917 686L868 613H861L812 686L741 790ZM1472 194Q1427 194 1408 175Q1390 156 1390 129V105Q1390 78 1408 59Q1427 40 1472 40Q1517 40 1536 59Q1554 78 1554 105V129Q1554 156 1536 175Q1517 194 1472 194ZM1238 689H1408V375H1238V274H1536V689H1694V790H1238ZM2113 699H2106Q2085 746 2048 774Q2012 802 1952 802Q1908 802 1872 786Q1835 769 1809 736Q1783 702 1769 651Q1755 600 1755 532Q1755 396 1809 329Q1863 262 1952 262Q2012 262 2048 290Q2085 318 2106 365H2113V50H2241V790H2113ZM2006 700Q2028 700 2048 694Q2067 689 2082 678Q2096 668 2104 652Q2113 635 2113 613V451Q2113 429 2104 412Q2096 396 2082 386Q2067 375 2048 370Q2028 364 2006 364Q1950 364 1920 398Q1889 432 1889 491V573Q1889 632 1920 666Q1950 700 2006 700ZM2349 274H2477V365H2484Q2505 318 2542 290Q2578 262 2638 262Q2682 262 2718 278Q2755 295 2781 328Q2807 362 2821 413Q2835 464 2835 532Q2835 600 2821 651Q2807 702 2781 736Q2755 769 2718 786Q2682 802 2638 802Q2578 802 2542 774Q2505 746 2484 699H2477V990H2349ZM2584 700Q2640 700 2670 666Q2701 632 2701 573V491Q2701 432 2670 398Q2640 364 2584 364Q2540 364 2508 386Q2477 407 2477 451V613Q2477 657 2508 678Q2540 700 2584 700ZM3253 699H3246Q3225 746 3188 774Q3152 802 3092 802Q3048 802 3012 786Q2975 769 2949 736Q2923 702 2909 651Q2895 600 2895 532Q2895 396 2949 329Q3003 262 3092 262Q3152 262 3188 290Q3225 318 3246 365H3253V50H3381V790H3253ZM3146 700Q3168 700 3188 694Q3207 689 3222 678Q3236 668 3244 652Q3253 635 3253 613V451Q3253 429 3244 412Q3236 396 3222 386Q3207 375 3188 370Q3168 364 3146 364Q3090 364 3060 398Q3029 432 3029 491V573Q3029 632 3060 666Q3090 700 3146 700ZM3497 50H3625V484H3631L3706 402L3833 274H3982L3777 477L4004 790H3851L3686 550L3625 608V790H3497Z"/></symbol>
+</svg>
+
+<header class="hero">
+<nav class="nav" aria-label="Main">
+<a class="brand" href="#" aria-label="oxidpdk, top of page"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><svg class="word" viewBox="0 0 4020 1000" aria-hidden="true"><use href="#word"/></svg></a>
+<a class="in" href="#what">What it is</a><a class="in" href="#code">Code</a><a class="in" href="#status">Status</a><a class="in" href="#contact">Contact</a><a href="https://github.com/S1DALI/oxidpdk">GitHub</a>
+</nav>
+<div class="intro">
+<div><span class="badge">Early development</span>
+<h1>Very fast network software, with fewer ways to break it</h1></div>
+<div><p>oxidpdk is an open-source library for the Rust programming language. It wraps DPDK, a widely used toolkit for high-speed networking, and aims to catch common mistakes before a program ever runs.</p>
+<div class="actions"><a class="btn" href="https://github.com/S1DALI/oxidpdk">View on GitHub</a><a class="btn" href="#status">See what works today</a></div></div>
+</div>
+<svg class="scene" viewBox="0 0 1440 430" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration: copper packets run through a tube coated in green oxide and into a network card. The coating is oxidpdk, the core is DPDK.">
+<defs>
+<linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b5e6dc"/><stop offset="1" stop-color="#8ed3c6"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5bb3a5"/><stop offset="1" stop-color="#46a092"/></linearGradient>
+<linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8678"/><stop offset="1" stop-color="#23695e"/></linearGradient>
+<linearGradient id="steel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dfe9e7"/><stop offset="1" stop-color="#9fb8b3"/></linearGradient>
+<clipPath id="c"><path d="M400 156h330v108H400zM866 90h318v250H866z"/></clipPath>
+<g id="p"><path d="M0 0L64-9A9 9 0 0 1 64 9Z" fill="#f0935a"/><path d="M20-2.8L64-9A9 9 0 0 1 72-3.500Z" fill="#ffc9a3"/></g>
+<g id="lane"><use href="#p" x="-240"/><use href="#p" x="-120"/><use href="#p" x="0"/><use href="#p" x="120"/><use href="#p" x="240"/><use href="#p" x="360"/><use href="#p" x="480"/><use href="#p" x="600"/><use href="#p" x="720"/></g>
+</defs>
+<path d="M0 352H1440V430H0Z" fill="#0d3a34"/>
+<path d="M0 352H930L900 368H0Z" fill="#092b27"/>
+<path d="M1216 352H1440V372H1180Z" fill="#092b27"/>
+<path d="M0 90H900L856 150H0Z" fill="url(#g1)"/><path d="M0 150H856V270H0Z" fill="url(#g2)"/><path d="M0 270H856L900 330H0Z" fill="url(#g3)"/>
+<path d="M0 150H856" stroke="#d6f3ed" stroke-width="2"/>
+<path d="M900 90L944 150V270L900 330L856 270V150Z" fill="#c4ece4"/>
+<path d="M900 112L932 156V264L900 308L868 264V156Z" fill="#082421"/>
+<rect x="392" y="150" width="346" height="120" fill="#c4ece4"/><rect x="400" y="158" width="330" height="104" fill="#082421"/><path d="M400 158H730V170H412V262H400Z" fill="#04110f"/>
+<g fill="#1d6157"><path d="M1216 84H1440V330H1216Z"/><path d="M1216 84H1440V90H1216Z" fill="#3f9b8d"/></g>
+<g fill="none" stroke="#5bb3a5" stroke-width="3"><path d="M1216 180H1250L1270 190H1290M1216 210H1290M1216 240H1250L1270 230H1290M1390 190H1440M1390 210H1440M1390 230H1440"/></g>
+<rect x="1290" y="160" width="100" height="100" rx="4" fill="#0a2b27"/><path d="M1290 164a4 4 0 0 1 4-4h92a4 4 0 0 1 4 4v3h-100z" fill="#2f6e64"/>
+<g fill="#0a2b27"><path d="M1250 112h44v24h-44zM1312 112h44v24h-44zM1374 112h44v24h-44z"/></g>
+<g fill="#e0a86a"><path d="M1262 306h12v36h-12zM1282 306h12v36h-12zM1302 306h12v36h-12zM1322 306h12v36h-12zM1342 306h12v36h-12zM1362 306h12v36h-12zM1382 306h12v36h-12zM1402 306h12v36h-12z"/></g>
+<rect x="1200" y="56" width="16" height="300" fill="url(#steel)"/>
+<g fill="#b9ccc8"><path d="M1168 166h32v28h-32zM1168 196h32v28h-32zM1168 226h32v28h-32z"/></g><g fill="#082421"><path d="M1168 170h16v20h-16zM1168 200h16v20h-16zM1168 230h16v20h-16z"/></g>
+<g clip-path="url(#c)"><g transform="translate(400 180)"><g class="flow"><use href="#lane"/></g></g><g transform="translate(352 210)"><g class="flow b"><use href="#lane"/></g></g><g transform="translate(440 240)"><g class="flow c"><use href="#lane"/></g></g></g>
+<g stroke="#fff" stroke-width="2" fill="none"><path d="M482 60V118M620 250V372M1040 128V166M1208 372V356"/></g>
+<circle cx="482" cy="118" r="5" fill="#fff"/><circle cx="620" cy="250" r="5" fill="#fff"/>
+<text x="472" y="48">oxidpdk, the protective layer</text><text x="610" y="398">DPDK, the fast core</text><text x="1040" y="116" text-anchor="middle">packets</text><text x="1218" y="398" text-anchor="end">network card</text>
+</svg>
+</header>
+
+<main>
+<section class="band split" id="what" style="max-width:calc(1240px + 10vw);margin-inline:auto">
+<div><h2>A powerful machine that needs guards</h2>
+<p>Everything you do online travels as packets, small chunks of data. Firewalls, mobile networks and cloud platforms have to handle enormous numbers of them.</p>
+<p>To keep up, many of these systems use DPDK. It lets a program talk directly to the network card, the hardware that connects a computer to the network, without going through the operating system.</p>
+<p>The catch is that DPDK is written in C and is easy to misuse. A small mistake can crash the program or corrupt its memory. Think of DPDK as a powerful machine with no safety guards. The aim of oxidpdk is to add the guards without slowing the machine down.</p></div>
+<ol class="stack4" aria-label="The four layers, from the program down to the hardware">
+<li><h3>Your application</h3><p>A firewall, a load balancer, a monitoring tool.</p></li>
+<li class="guard"><h3>oxidpdk</h3><p>Meant to turn DPDK's rules into rules that Rust can check.</p></li>
+<li><h3>DPDK</h3><p>Moves packets in and out at high speed.</p></li>
+<li><h3>Network card</h3><p>Sends and receives them on the wire.</p></li>
+</ol>
+</section>
+
+<section class="band pale" id="why">
+<h2>What the project is aiming for</h2>
+<div class="three">
+<div><h3>Reliability</h3><p>Misusing DPDK should give a clear error, not a crash in the middle of the night on equipment that people depend on.</p></div>
+<div><h3>Security</h3><p>Memory mistakes are a common source of security holes. Rust rules many of them out, and oxidpdk aims to extend that protection to code that uses DPDK.</p></div>
+<div><h3>Speed</h3><p>Checks belong at compile time, when the program is built, or outside the path that packets take. The goal is the same performance as C.</p></div>
+</div>
+<p class="note">These are goals. The library is not finished, and no performance results have been published.</p>
+</section>
+
+<section class="band" id="code">
+<div class="split">
+<div><h2>A first look at the code</h2>
+<p>This starts DPDK with one virtual network device, then counts the ports it finds. There is no <code>unsafe</code> code to write, and DPDK is cleaned up automatically when <code>eal</code> goes away.</p>
+<p>“EAL” is DPDK's name for its startup layer, the Environment Abstraction Layer.</p></div>
+<figure class="code"><figcaption>Being written now. Not in the main branch yet, and it may change.</figcaption>
+<pre tabindex="0" aria-label="Rust code example"><code><b>use</b> oxidpdk::{Eal, EalError};
+
+<b>fn</b> main() -> Result&lt;(), EalError> {
+    <b>let</b> eal = Eal::builder()
+        .no_huge()
+        .vdev(<i>"net_null0"</i>)
+        .init()?;
+
+    println!(<i>"{} ports"</i>, eal.port_count());
+    Ok(())
+}</code></pre></figure>
+</div>
+</section>
+
+<section class="band pale" id="rules">
+<h2>For engineers: which rules, and how</h2>
+<p class="note" style="margin-top:16px">In C, breaking one of these rules is undefined behavior: anything can happen. This is the planned design for each one.</p>
+<table>
+<thead><tr><th scope="col">DPDK's rule</th><th scope="col">Planned approach in Rust</th><th scope="col">Checked</th></tr></thead>
+<tbody>
+<tr><th scope="row">Initialize the EAL only once</th><td>A second attempt returns an error instead of reaching DPDK.</td><td class="when late">While running</td></tr>
+<tr><th scope="row">Configure a port before starting it</th><td>Typestate: each stage of a port is a different type, and only a configured port has <code>start</code>.</td><td class="when early">At compile time</td></tr>
+<tr><th scope="row">Never use one receive queue from two threads</th><td>A queue can move to another thread (<code>Send</code>) but cannot be shared (not <code>Sync</code>).</td><td class="when early">At compile time</td></tr>
+<tr><th scope="row">Never free a packet pool that is still in use</th><td>The pool is released only once all its packets have come back.</td><td class="when late">While running</td></tr>
+<tr><th scope="row">Never call DPDK after cleanup</th><td>Objects hold on to the EAL, so cleanup waits until the last one is gone.</td><td class="when early">By construction</td></tr>
+</tbody></table>
+</section>
+
+<section class="band" id="status">
+<h2>Where the project stands</h2>
+<p class="note" style="margin-top:16px">oxidpdk is young and built by one developer. There is no package to install yet, it is not ready for production, and the API will change.</p>
+<div class="road">
+<div class="done"><h3><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor"/><path d="M6.500 11.500l3 3 6-6.500" fill="none" stroke="var(--bg)" stroke-width="2.500"/></svg>Done</h3><ul><li>Low-level bindings to DPDK</li><li>Automated tests on every change</li><li>Basic error type</li></ul></div>
+<div class="now"><h3><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 2a9 9 0 0 1 0 18z" fill="currentColor"/></svg>In progress</h3><ul><li>Safe startup and shutdown of DPDK</li></ul></div>
+<div class="plan"><h3><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Planned</h3><ul><li>Packet memory pools</li><li>Network ports</li><li>Receiving and sending packets</li><li>Multi-core support</li><li>Traffic filtering rules</li><li>Documentation</li><li>First release, 0.1</li></ul></div>
+</div>
+<dl class="facts">
+<div><dt>DPDK version</dt><dd>26.11 LTS</dd></div>
+<div><dt>Rust version</dt><dd>1.85 or newer</dd></div>
+<div><dt>System</dt><dd>Linux</dd></div>
+<div><dt>Tested on</dt><dd>Virtual devices only, no real network cards yet</dd></div>
+</dl>
+</section>
+
+<section class="band join" id="join">
+<h2>Follow along, or lend a hand</h2>
+<div class="three">
+<div><h3><a href="https://github.com/S1DALI/oxidpdk">Watch the repository</a></h3><p>On GitHub, choose Watch to hear about new issues, pull requests and releases.</p></div>
+<div><h3><a href="https://github.com/S1DALI/oxidpdk/issues">Report a problem</a></h3><p>Found a bug, or a DPDK mistake that oxidpdk should catch? Open an issue.</p></div>
+<div><h3><a href="https://github.com/S1DALI/oxidpdk/blob/main/CONTRIBUTING.md">Contribute code</a></h3><p>Start with an issue describing your idea. The contributing guide covers the checks and the sign-off.</p></div>
+</div>
+<div class="contact" id="contact"><h3>Contact</h3><p>oxidpdk is built by <a href="https://github.com/S1DALI">S1DALI on GitHub</a>. For questions and ideas, <a href="https://github.com/S1DALI/oxidpdk/discussions">join GitHub Discussions</a>. It is public, and you need a GitHub account to post.</p></div>
+</section>
+</main>
+
+<footer><div>
+<div><div class="lock"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><svg class="word" viewBox="0 0 4020 1000" role="img" aria-label="oxidpdk"><use href="#word"/></svg></div>
+Licensed under MIT OR Apache-2.0 OR BSD-3-Clause.<br><a href="https://github.com/S1DALI/oxidpdk">github.com/S1DALI/oxidpdk</a></div>
+<p>oxidpdk is an independent project, not affiliated with the DPDK project, the Linux Foundation or the Rust Foundation.</p>
+</div></footer>
+</body>
+</html>
