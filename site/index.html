@@ -99,7 +99,7 @@
 <div><h2>A first look at the code</h2>
 <p>This starts DPDK with one virtual network device, then counts the ports it finds. There is no <code>unsafe</code> code to write, and DPDK is cleaned up automatically when <code>eal</code> goes away.</p>
 <p>“EAL” is DPDK's name for its startup layer, the Environment Abstraction Layer.</p></div>
-<figure class="code"><figcaption>Being written now. Not in the main branch yet, and it may change.</figcaption>
+<figure class="code"><figcaption>In the main branch. The API may still change.</figcaption>
 <pre tabindex="0" aria-label="Rust code example"><code><b>use</b> oxidpdk::{Eal, EalError};
 
 <b>fn</b> main() -> Result&lt;(), EalError> {
@@ -132,8 +132,8 @@
 <h2>Where the project stands</h2>
 <p class="note" style="margin-top:16px">oxidpdk is young and built by one developer. There is no package to install yet, it is not ready for production, and the API will change.</p>
 <div class="road">
-<div class="done"><h3><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor"/><path d="M6.500 11.500l3 3 6-6.500" fill="none" stroke="var(--bg)" stroke-width="2.500"/></svg>Done</h3><ul><li>Low-level bindings to DPDK</li><li>Automated tests on every change</li><li>Basic error type</li></ul></div>
-<div class="now"><h3><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 2a9 9 0 0 1 0 18z" fill="currentColor"/></svg>In progress</h3><ul><li>Safe startup and shutdown of DPDK</li></ul></div>
+<div class="done"><h3><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="currentColor"/><path d="M6.500 11.500l3 3 6-6.500" fill="none" stroke="var(--bg)" stroke-width="2.500"/></svg>Done</h3><ul><li>Low-level bindings to DPDK</li><li>Automated tests on every change</li><li>Basic error type</li><li>Safe startup and shutdown of DPDK</li></ul></div>
+<div class="now"><h3><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 2a9 9 0 0 1 0 18z" fill="currentColor"/></svg>In progress</h3><ul><li>Example and full test for startup</li></ul></div>
 <div class="plan"><h3><svg viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9" fill="none" stroke="currentColor" stroke-width="2"/></svg>Planned</h3><ul><li>Packet memory pools</li><li>Network ports</li><li>Receiving and sending packets</li><li>Multi-core support</li><li>Traffic filtering rules</li><li>Documentation</li><li>First release, 0.1</li></ul></div>
 </div>
 <dl class="facts">
