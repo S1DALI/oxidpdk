@@ -41,7 +41,6 @@ pub(crate) fn check(api: &'static str, ret: i32) -> Result<i32, RawDpdkError> {
     }
 }
 
-#[expect(dead_code, reason = "used from exercise 3")]
 pub(crate) fn last_error(api: &'static str) -> RawDpdkError {
     // SAFETY: oxi_rte_errno takes no arguments and only reads the calling thread's rte_errno.
     let errno = unsafe { oxi_rte_errno() };
