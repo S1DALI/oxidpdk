@@ -36,7 +36,8 @@ h1{font-size:clamp(36px,4.6vw,58px);line-height:1.04;letter-spacing:-.025em;font
 .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:4px;border:2px solid #fff;color:#fff;font-weight:600;text-decoration:none}
 .btn:first-child{background:#fff;color:#124a43}
 .btn:hover{text-decoration:underline}
-.scene{display:block;width:100%;height:clamp(280px,29.9vw,640px)}
+.scene{overflow:hidden;height:clamp(280px,29.9vw,480px)}
+.scene svg{display:block;height:100%;aspect-ratio:1440/430;margin-left:50%;transform:translateX(-50%);overflow:visible}
 .scene text{font:500 22px "Schibsted Grotesk",system-ui,sans-serif;fill:#fff}
 .flow{animation:flow 5s linear infinite}.flow.b{animation-duration:3.6s}.flow.c{animation-duration:4.4s}
 @keyframes flow{to{transform:translateX(240px)}}
