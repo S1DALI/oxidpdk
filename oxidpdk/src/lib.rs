@@ -16,3 +16,6 @@ mod tests {
 
 mod error;
 pub use error::RawDpdkError;
+
+mod eal;
+pub use eal::{Eal, EalBuilder, EalError};
