@@ -36,6 +36,32 @@ New source files start with:
 // SPDX-License-Identifier: MIT OR Apache-2.0 OR BSD-3-Clause
 ```
 
+## Translate the website
+
+Each language of [oxidpdk.dev](https://oxidpdk.dev) is one file in
+`site/locales`. To add one, you only add a file:
+
+1. Copy `site/locales/en.toml` to a file named after your
+   [language code](https://www.w3.org/International/questions/qa-choosing-language-tags),
+   in lower case, for example `es.toml` or `pt-br.toml`.
+2. Set `language` to the language's own name, such as `"Español"`, and translate
+   the texts. Keep the HTML tags as they are. You can leave out texts that you
+   have not translated: the page shows them in English.
+3. Build the site with Python 3.11 or newer, then look at your page, for example
+   at <http://localhost:8000/es/>:
+
+   ```sh
+   python3 site/build.py
+   python3 -m http.server --directory site/dist
+   ```
+
+The language menu and the links for search engines update themselves.
+
+When you change the meaning of an English text, update the other languages too,
+or delete that text from their files so that the page shows it in English.
+Languages written from right to left need work on the layout first: please open
+an issue.
+
 ## Sign your commits (DCO)
 
 Every commit must be signed off:

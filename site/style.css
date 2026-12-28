@@ -26,6 +26,11 @@ code,pre{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:.92em}
 .nav{display:flex;align-items:center;gap:8px 28px;padding:18px max(5vw,20px);max-width:calc(1240px + 10vw)}
 .nav a{color:#fff;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .nav a:hover{text-decoration:underline}
+.lang{position:relative}.lang summary{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;list-style:none}
+.lang summary::-webkit-details-marker{display:none}.lang summary:hover{text-decoration:underline}
+.lang summary::after{content:"";width:7px;height:7px;margin-top:-4px;border:solid;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.lang ul{position:absolute;right:0;z-index:2;margin:0;padding:6px 0;list-style:none;min-width:160px;max-height:60vh;overflow-y:auto;background:#fff;border-radius:6px;box-shadow:0 8px 24px #0006}
+.lang li a{color:#12211f;padding:0 18px}.lang [aria-current]{font-weight:600}.lang li :focus-visible{outline-color:#a84c17;outline-offset:-3px}
 .brand{margin-right:auto;gap:10px}
 .brand .mark{width:38px;height:38px}.brand .word{height:22px;width:auto}
 .intro{padding:clamp(28px,5vw,64px) max(5vw,20px) 20px;max-width:calc(1240px + 10vw);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px 64px;align-items:end}
@@ -88,5 +93,7 @@ footer .lock{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 @media(max-width:860px){.intro,.split,.three,.road,footer>div{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{gap:20px}}
 /* On phones, frame the end of the tube and the network card, with larger labels. */
 @media(max-width:760px){.scene{height:min(58.1vw,300px)}.scene svg{transform:translateX(-64.6%)}.scene text{font-size:30px}.scene .side{transform:translateX(120px)}}
-@media(max-width:640px){.nav{flex-wrap:wrap;gap:0 min(22px,5vw);padding-block:12px 4px}.nav::before{content:"";order:1;flex-basis:100%}.nav .in{order:2}.stack4 .guard{margin-inline:-8px;padding-inline:30px}
+@media(max-width:860px){.nav{flex-wrap:wrap;gap:0 min(22px,5vw);padding-block:12px 4px}.nav::before{content:"";order:1;flex-basis:100%}.nav .in{order:2}}
+@media(max-width:400px){.nav{column-gap:14px}.nav .in{font-size:15px}.nav .in~a:not(.in){display:none}}
+@media(max-width:640px){.stack4 .guard{margin-inline:-8px;padding-inline:30px}
 thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}tr{display:block;padding:14px 0;border-bottom:1.5px solid var(--line)}tbody th,td{display:block;width:auto;border:0;padding:2px 0}.code pre{font-size:13.5px;padding:18px}}

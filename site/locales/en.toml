@@ -1,0 +1,121 @@
+# SPDX-License-Identifier: MIT OR Apache-2.0 OR BSD-3-Clause
+# English is the reference: every text of the page is here, and other languages
+# fall back to it. To add a language, see "Translate the website" in CONTRIBUTING.md.
+
+language = "English"
+
+[meta]
+title = "oxidpdk: safer DPDK in Rust"
+description = "oxidpdk is an early-stage, open-source Rust library that wraps DPDK so that common mistakes are caught before a network program runs."
+
+[nav]
+skip = "Skip to content"
+label = "Main"
+top = "oxidpdk, top of page"
+what = "What it is"
+code = "Code"
+status = "Status"
+contact = "Contact"
+language = "Language"
+
+[hero]
+badge = "Early development"
+title = "Very fast network software, with fewer ways to break it"
+text = "oxidpdk is an open-source library for the Rust programming language. It wraps DPDK, a widely used toolkit for high-speed networking, and aims to catch common mistakes before a program ever runs."
+github = "View on GitHub"
+works = "See what works today"
+scene = "Illustration: copper packets run through a tube coated in green oxide and into a network card. The coating is oxidpdk, the core is DPDK."
+scene_layer = "oxidpdk, the protective layer"
+scene_core = "DPDK, the fast core"
+scene_packets = "packets"
+scene_card = "network card"
+
+[what]
+title = "A powerful machine that needs guards"
+packets = "Everything you do online travels as packets, small chunks of data. Firewalls, mobile networks and cloud platforms have to handle enormous numbers of them."
+dpdk = """To keep up, many of these systems use <a href="https://www.dpdk.org/">DPDK</a>. It lets a program talk directly to the network card, the hardware that connects a computer to the network, without going through the operating system."""
+catch = "The catch is that DPDK is written in C and is easy to misuse. A small mistake can crash the program or corrupt its memory. Think of DPDK as a powerful machine with no safety guards. The aim of oxidpdk is to add the guards without slowing the machine down."
+layers = "The four layers, from the program down to the hardware"
+app = "Your application"
+app_text = "A firewall, a load balancer, a monitoring tool."
+oxidpdk_text = "Meant to turn DPDK's rules into rules that Rust can check."
+dpdk_text = "Moves packets in and out at high speed."
+card = "Network card"
+card_text = "Sends and receives them on the wire."
+
+[why]
+title = "What the project is aiming for"
+reliability = "Reliability"
+reliability_text = "Misusing DPDK should give a clear error, not a crash in the middle of the night on equipment that people depend on."
+security = "Security"
+security_text = "Memory mistakes are a common source of security holes. Rust rules many of them out, and oxidpdk aims to extend that protection to code that uses DPDK."
+speed = "Speed"
+speed_text = "Checks belong at compile time, when the program is built, or outside the path that packets take. The goal is the same performance as C."
+note = "These are goals. The library is not finished, and no performance results have been published."
+
+[code]
+title = "A first look at the code"
+text = "This starts DPDK with one virtual network device, then counts the ports it finds. There is no <code>unsafe</code> code to write, and DPDK is cleaned up automatically when <code>eal</code> goes away."
+eal = "“EAL” is DPDK's name for its startup layer, the Environment Abstraction Layer."
+caption = "In the main branch. The API may still change."
+label = "Rust code example"
+
+[rules]
+title = "For engineers: which rules, and how"
+note = """In C, breaking one of these rules is undefined behavior: anything can happen. This is the planned design for each one. DPDK explains its own concepts in the <a href="https://doc.dpdk.org/guides/prog_guide/">Programmer's Guide</a> and the <a href="https://doc.dpdk.org/api/">API reference</a>."""
+head_rule = "DPDK's rule"
+head_rust = "Planned approach in Rust"
+head_when = "Checked"
+running = "While running"
+compile = "At compile time"
+construction = "By construction"
+once = "Initialize the EAL only once"
+once_text = "A second attempt returns an error instead of reaching DPDK."
+port = "Configure a port before starting it"
+port_text = "Typestate: each stage of a port is a different type, and only a configured port has <code>start</code>."
+queue = "Never use one receive queue from two threads"
+queue_text = "A queue can move to another thread (<code>Send</code>) but cannot be shared (not <code>Sync</code>)."
+pool = "Never free a packet pool that is still in use"
+pool_text = "The pool is released only once all its packets have come back."
+cleanup = "Never call DPDK after cleanup"
+cleanup_text = "Objects hold on to the EAL, so cleanup waits until the last one is gone."
+
+[status]
+title = "Where the project stands"
+note = "oxidpdk is young and built by one developer. There is no package to install yet, it is not ready for production, and the API will change."
+done = "Done"
+done_bindings = "Low-level bindings to DPDK"
+done_ci = "Automated tests on every change"
+done_error = "Basic error type"
+done_eal = "Safe startup and shutdown of DPDK"
+now = "In progress"
+now_example = "Example and full test for startup"
+plan = "Planned"
+plan_pools = "Packet memory pools"
+plan_ports = "Network ports"
+plan_packets = "Receiving and sending packets"
+plan_cores = "Multi-core support"
+plan_filters = "Traffic filtering rules"
+plan_docs = "Documentation"
+plan_release = "First release, 0.1"
+dpdk_version = "DPDK version"
+rust_version = "Rust version"
+rust_minimum = "1.85 or newer"
+system = "System"
+tested = "Tested on"
+tested_text = "Virtual devices only, no real network cards yet"
+
+[join]
+title = "Follow along, or lend a hand"
+watch = "Watch the repository"
+watch_text = "On GitHub, choose Watch to hear about new issues, pull requests and releases."
+report = "Report a problem"
+report_text = "Found a bug, or a DPDK mistake that oxidpdk should catch? Open an issue."
+contribute = "Contribute code"
+contribute_text = "Start with an issue describing your idea. The contributing guide covers the checks and the sign-off."
+contact = "Contact"
+contact_text = """oxidpdk is built by <a href="https://github.com/S1DALI">S1DALI on GitHub</a>. For questions and ideas, <a href="https://github.com/S1DALI/oxidpdk/discussions">join GitHub Discussions</a>. It is public, and you need a GitHub account to post."""
+
+[footer]
+license = "Licensed under MIT OR Apache-2.0 OR BSD-3-Clause."
+independent = """oxidpdk is an independent project, not affiliated with the DPDK project, the Linux Foundation or the Rust Foundation. Learn more about DPDK at <a href="https://www.dpdk.org/">dpdk.org</a>."""
