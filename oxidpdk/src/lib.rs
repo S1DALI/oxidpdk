@@ -1,21 +1,8 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0 OR BSD-3-Clause
-pub fn add(left: usize, right: usize) -> usize {
-    left + right
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn it_works() {
-        let result = add(2, 2);
-        assert_eq!(result, 4);
-    }
-}
-
-mod error;
-pub use error::RawDpdkError;
+//! Safe Rust API for DPDK.
 
 mod eal;
+mod error;
+
 pub use eal::{Eal, EalBuilder, EalError};
+pub use error::RawDpdkError;
