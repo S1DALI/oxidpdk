@@ -44,9 +44,12 @@ h1{font-size:clamp(36px,4.6vw,58px);line-height:1.04;letter-spacing:-.025em;font
 .scene{overflow:hidden;height:clamp(280px,29.9vw,480px)}
 .scene svg{display:block;height:100%;aspect-ratio:1440/430;margin-left:50%;transform:translateX(-50%);overflow:visible}
 .scene text{font:500 22px "Schibsted Grotesk",system-ui,sans-serif;fill:#fff}
-.flow{animation:flow 5s linear infinite}.flow.b{animation-duration:3.6s}.flow.c{animation-duration:4.4s}
-@keyframes flow{to{transform:translateX(240px)}}
-@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+.scene .chip{font-weight:700;font-size:29px;fill:#2a1206}
+.run{animation:run 1.5s linear infinite}.run.b{animation-duration:1.15s}.run.c{animation-duration:1.9s}
+.led{animation:led 1.7s steps(1) infinite}.led.b{animation-duration:2.3s;animation-delay:-.8s}
+@keyframes run{from{stroke-dashoffset:120}to{stroke-dashoffset:0}}
+@keyframes led{0%,100%{opacity:1}55%{opacity:.35}70%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.run,.led{animation:none}}
 
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px 72px;align-items:start}
 .split>*{margin-inline:0;width:100%}
@@ -91,8 +94,8 @@ footer .mark{width:32px;height:32px}footer .word{height:18px;width:auto;color:va
 footer .lock{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 
 @media(max-width:860px){.intro,.split,.three,.road,footer>div{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{gap:20px}}
-/* On phones, frame the end of the tube and the network card, with larger labels. */
-@media(max-width:760px){.scene{height:min(58.1vw,300px)}.scene svg{transform:translateX(-64.6%)}.scene text{font-size:30px}.scene .side{transform:translateX(120px)}}
+/* On phones, frame the fibers, the network card and the processor, with larger labels. */
+@media(max-width:760px){.scene{height:min(50vw,300px)}.scene svg{transform:translateX(-46.9%)}.scene text:not(.chip){font-size:33px}.scene .pk{transform:translate(160px,36px)}.scene .ly text{transform:translateX(-70px)}}
 @media(max-width:860px){.nav{flex-wrap:wrap;gap:0 min(22px,5vw);padding-block:12px 4px}.nav::before{content:"";order:1;flex-basis:100%}.nav .in{order:2}}
 @media(max-width:400px){.nav{column-gap:14px}.nav .in{font-size:15px}.nav .in~a:not(.in){display:none}}
 @media(max-width:640px){.stack4 .guard{margin-inline:-8px;padding-inline:30px}

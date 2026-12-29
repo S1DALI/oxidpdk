@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://github.com/S1DALI/oxidpdk"><img src=".github/assets/banner.svg" width="100%" alt="oxidpdk, a safe, idiomatic Rust API for DPDK. Illustration: packets run through a tube coated in green oxide and into a network card. The coating is oxidpdk, the core is DPDK."></a>
+  <a href="https://github.com/S1DALI/oxidpdk"><img src=".github/assets/banner.svg" width="100%" alt="oxidpdk, a safe, idiomatic Rust API for DPDK. Illustration: packets travel through optical fibers into an open server, seen from above. They cross the network card and reach the processor, labeled DPDK. The frame that holds the processor is oxidpdk."></a>
 </p>
 
 <p align="center">
