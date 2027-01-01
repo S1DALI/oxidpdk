@@ -1,0 +1,2 @@
+# The website is not part of the library: leave it out of the language statistics.
+/site/** linguist-documentation
