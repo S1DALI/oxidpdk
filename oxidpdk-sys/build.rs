@@ -22,7 +22,7 @@ const FUNCTIONS: &[&str] = &[
     "rte_eth_dev_start",
     "rte_eth_dev_stop",
     "rte_eth_dev_close",
-    "rte_pktmbuf_pool_create",
+    "rte_pktmbuf_pool_create_by_ops",
     "rte_mempool_free",
     "oxi_.*",
 ];
@@ -55,7 +55,8 @@ fn main() {
         // failing doctests). The C documentation is the reference anyway.
         .generate_comments(false)
         .wrap_unsafe_ops(true)
-        .allowlist_var("RTE_MAX_ETHPORTS");
+        .allowlist_var("RTE_MAX_ETHPORTS")
+        .allowlist_var("RTE_MBUF_DEFAULT_BUF_SIZE");
     for function in FUNCTIONS {
         builder = builder.allowlist_function(function);
     }
