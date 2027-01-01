@@ -45,7 +45,7 @@ without adding cost on the packet fast path.
 - [x] CI: formatting, lints, tests, docs and minimum Rust version
 - [x] Basic error type (`RawDpdkError`)
 - [x] Safe EAL startup and shutdown
-- [ ] Packet memory pools
+- [ ] Packet memory pools (in progress)
 - [ ] Ports, RX and TX queues
 - [ ] Multi-core support
 - [ ] Traffic filtering rules
