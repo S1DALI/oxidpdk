@@ -228,4 +228,4 @@ mod tests {
         // SAFETY: the pool was leaked, so it is still valid.
         assert_eq!(unsafe { oxidpdk_sys::oxi_rte_mempool_full(raw) }, 1);
     }
-} 
+}
