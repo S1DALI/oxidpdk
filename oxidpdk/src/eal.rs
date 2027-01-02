@@ -1,10 +1,11 @@
 // SPDX-License-Identifier: MIT OR Apache-2.0 OR BSD-3-Clause
 //! Safe initialization and cleanup of the DPDK Environment Abstraction Layer (EAL).
 
+use std::collections::HashSet;
 use std::ffi::{CString, c_char, c_int};
 use std::fmt;
-use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
 
 use crate::error::{RawDpdkError, last_error};
 
@@ -144,7 +145,10 @@ impl EalBuilder {
         }
 
         Ok(Eal {
-            inner: Arc::new(EalInner { _argv: argv }),
+            inner: Arc::new(EalInner {
+                taken_ports: Mutex::new(HashSet::new()),
+                _argv: argv,
+            }),
         })
     }
 }
@@ -154,7 +158,6 @@ impl EalBuilder {
 /// Clones share the same EAL; `rte_eal_cleanup` runs when the last one is dropped.
 #[derive(Clone)]
 pub struct Eal {
-    #[expect(dead_code, reason = "only held so that the last clone drops EalInner")]
     inner: Arc<EalInner>,
 }
 
@@ -166,12 +169,27 @@ impl Eal {
 
     /// Number of ethernet ports DPDK found.
     pub fn port_count(&self) -> u16 {
+        let _taken = self.lock_ports();
         // SAFETY: the EAL is initialized while `self` exists.
         unsafe { oxidpdk_sys::rte_eth_dev_count_avail() }
+    }
+
+    /// Locks the ports, and gives the ids that already have an owner.
+    ///
+    /// DPDK does not promise that its port functions are thread-safe, so each call to one of
+    /// them must hold this lock. Receiving and sending packets do not need it.
+    pub(crate) fn lock_ports(&self) -> MutexGuard<'_, HashSet<u16>> {
+        // No code panics halfway through a change of the set, so it is valid even if poisoned.
+        self.inner
+            .taken_ports
+            .lock()
+            .unwrap_or_else(PoisonError::into_inner)
     }
 }
 
 struct EalInner {
+    /// Ids of the ports that have an owner.
+    taken_ports: Mutex<HashSet<u16>>,
     _argv: Argv,
 }
 

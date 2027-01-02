@@ -13,6 +13,7 @@ const FUNCTIONS: &[&str] = &[
     "rte_strerror",
     "rte_eth_dev_count_avail",
     "rte_eth_dev_is_valid_port",
+    "rte_eth_find_next_owned_by",
     "rte_eth_dev_info_get",
     "rte_eth_dev_socket_id",
     "rte_eth_macaddr_get",
@@ -56,6 +57,7 @@ fn main() {
         .generate_comments(false)
         .wrap_unsafe_ops(true)
         .allowlist_var("RTE_MAX_ETHPORTS")
+        .allowlist_var("RTE_ETH_DEV_NO_OWNER")
         .allowlist_var("RTE_MBUF_DEFAULT_BUF_SIZE");
     for function in FUNCTIONS {
         builder = builder.allowlist_function(function);

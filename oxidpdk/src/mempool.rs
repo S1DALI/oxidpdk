@@ -119,7 +119,6 @@ impl Mempool {
     /// Code that takes mbufs out of the pool must keep a clone until it has given them
     /// back: the check in `MempoolInner::drop` is not reliable while another thread is
     /// giving mbufs back.
-    #[cfg_attr(not(test), expect(dead_code, reason = "used by the RX queues"))]
     pub(crate) fn as_ptr(&self) -> *mut oxidpdk_sys::rte_mempool {
         self.inner.raw.as_ptr()
     }
@@ -229,4 +228,4 @@ mod tests {
         // SAFETY: the pool was leaked, so it is still valid.
         assert_eq!(unsafe { oxidpdk_sys::oxi_rte_mempool_full(raw) }, 1);
     }
-}
+} 

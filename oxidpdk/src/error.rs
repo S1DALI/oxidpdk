@@ -29,7 +29,6 @@ impl fmt::Display for RawDpdkError {
 
 impl std::error::Error for RawDpdkError {}
 
-#[cfg_attr(not(test), expect(dead_code, reason = "used from exercise 3"))]
 pub(crate) fn check(api: &'static str, ret: i32) -> Result<i32, RawDpdkError> {
     if ret >= 0 {
         Ok(ret)
